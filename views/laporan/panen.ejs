@@ -1,0 +1,46 @@
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">Laporan Panen</h2>
+
+  <!-- Filter Laporan -->
+  <form action="/laporan/panen" method="GET" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input type="date" name="start" value="<%= start || '' %>" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <input type="date" name="end" value="<%= end || '' %>" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+  </form>
+
+  <!-- Tabel Data Laporan -->
+  <table class="table table-bordered table-hover">
+    <thead class="table-primary">
+      <tr>
+        <th>ID</th>
+        <th>Tambak</th>
+        <th>Berat (kg)</th>
+        <th>Harga/kg</th>
+        <th>Total</th>
+        <th>Tanggal Panen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (data.length > 0) { %>
+        <% data.forEach(row => { %>
+          <tr>
+            <td><%= row.id %></td>
+            <td><%= row.nama_tambak %></td>
+            <td><%= row.berat %> kg</td>
+            <td>Rp <%= row.harga.toLocaleString() %></td>
+            <td>Rp <%= (row.berat * row.harga).toLocaleString() %></td>
+            <td><%= row.tanggal.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" }).replaceAll("/", "-"); %></td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="6" class="text-center">Tidak ada data</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

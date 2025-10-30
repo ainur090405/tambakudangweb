@@ -1,0 +1,64 @@
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">Transaksi Pakan</h2>
+
+  <!-- Form Transaksi Pakan -->
+  <form action="/transaksi/pakan/add" method="POST" class="row g-3 mb-4">
+    <div class="col-md-2">
+      <select name="tambak_id" class="form-control" required>
+        <option value="">-Pilih Tambak-</option>
+        <% tambak.forEach(t => { %>
+          <option value="<%= t.id %>"><%= t.nama_tambak %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select name="pakan_id" class="form-control" required>
+        <option value="">-Pilih Pakan-</option>
+        <% pakan.forEach(p => { %>
+          <option value="<%= p.id %>"><%= p.nama_pakan %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input type="number" name="jumlah" class="form-control" placeholder="Jumlah" required>
+    </div>
+    <div class="col-md-2">
+      <select name="satuan" class="form-select" required>
+        <option value="">-Pilih Satuan-</option>
+        <option value="kg">Kg</option>
+        <option value="gram">Gram</option>
+        <option value="sak">Sak</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <input type="date" name="tanggal" class="form-control" required>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-success w-100">Tambah Transaksi</button>
+    </div>
+  </form>
+
+  <!-- Tabel Data Transaksi Pakan -->
+  <table class="table table-bordered table-hover">
+    <thead class="table-primary">
+      <tr>
+        <th>ID</th>
+        <th>Tambak</th>
+        <th>Pakan</th>
+        <th>Jumlah</th>
+        <th>Tanggal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% data.forEach(row => { %>
+        <tr>
+          <td><%= row.id %></td>
+          <td><%= row.nama_tambak %></td>
+          <td><%= row.nama_pakan %></td>
+          <td><%= row.jumlah %> <%= row.satuan %></td>
+          <td><%= row.tanggal ? new Date(row.tanggal).toLocaleDateString("id-ID", {day:"2-digit", month: "long", year: "numeric"}) : '' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,53 @@
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">Master Tambak</h2>
+
+  <form action="/master/tambak/add" method="POST" enctype="multipart/form-data" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input type="text" name="nama_tambak" class="form-control" placeholder="Nama Tambak" required>
+    </div>
+    <div class="col-md-4">
+      <input type="text" name="lokasi" class="form-control" placeholder="Lokasi" required>
+    </div>
+    <div class="col-md-3">
+      <input type="file" name="foto" class="form-control" accept="image/*" required>
+    </div>
+    <div class="col-md-1">
+      <button type="submit" class="btn btn-success w-100">Tambah</button>
+    </div>
+  </form>
+
+
+  <table class="table table-bordered table-hover">
+  <thead class="table-primary">
+    <tr>
+      <th>ID</th>
+      <th>Foto</th>
+      <th>Nama Tambak</th>
+      <th>Lokasi</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% data.forEach(row => { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td>
+          <% if (row.foto) { %>
+            <img src="<%= row.foto %>" alt="Foto Tambak" style="width:70px; height:70px; object-fit:cover; border-radius:8px;">
+          <% } else { %>
+            <span class="text-muted">Tidak ada</span>
+          <% } %>
+        </td>
+        <td><%= row.nama_tambak %></td>
+        <td><%= row.lokasi %></td>
+        <td>
+          <form action="/master/tambak/delete/<%= row.id %>" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+</div>

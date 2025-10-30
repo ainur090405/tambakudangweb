@@ -1,0 +1,90 @@
+<%- include('../partials/header', { title }) %>
+
+<div class="container py-2 text-center">
+  <h1 class="text-primary fw-bold mb-2">Selamat Datang di Jaring Emas</h1>
+  <p class="lead my-4">
+    Platform digital untuk manajemen tambak udang berkelanjutan
+  </p>
+</div>
+
+<hr class="my-4" />
+
+<div class="container">
+  <h2 class="my-3 text-center text-success">Udang Siap Panen</h2>
+  <div class="row">
+    <% if (produk.length === 0) { %>
+    <p class="text-center text-muted">Belum ada data panen terbaru.</p>
+    <% } else { %> <% produk.forEach(p => { %>
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="card shadow-sm h-100">
+            <img
+              src="<%= p.foto %>"
+              class="card-img-top"
+              alt="<%= p.nama_tambak %>"
+              style="
+                height: 200px;
+                object-fit: cover;
+                border-bottom: 1px solid #eee;
+              "
+            />
+            <div class="card-body text-start">  
+              <h5 class="card-title text-primary"><%= p.nama_tambak %></h5>
+              <p class="card-text small">
+                <i class="bi bi-geo-alt"></i> <%= p.lokasi %><br />
+                <strong><%= p.berat %> kg</strong> — Panen: <%= new
+                Date(p.tanggal).toLocaleDateString("id-ID") %>
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-success"
+                  >Rp <%= (p.berat * 75000).toLocaleString("id-ID") %></span
+                >
+                <button
+                  class="btn btn-sm btn-outline-success"
+                  data-bs-toggle="modal"
+                  data-bs-target="#kontakModal<%= p.id %>"
+                >
+                  Hubungi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Kontak -->
+    <div class="modal fade" id="kontakModal<%= p.id %>" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title">Kontak Petambak</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body text-start">
+            <p><strong>Nama:</strong> <%= p.petambak %></p>
+            <p><strong>No HP:</strong> <%= p.no_hp %></p>
+            <p><strong>Tambak:</strong> <%= p.nama_tambak %></p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% }) %> <% } %>
+  </div>
+</div>
+
+<%- include('./_loginModal') %>

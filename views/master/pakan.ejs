@@ -1,0 +1,42 @@
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">Master Pakan</h2>
+
+  <!-- Form Tambah Pakan -->
+  <form action="/master/pakan/add" method="POST" class="row g-3 mb-4">
+    <div class="col-md-5">
+      <input type="text" name="nama_pakan" class="form-control" placeholder="Nama Pakan" required>
+    </div>
+    <div class="col-md-5">
+      <input type="text" name="produsen" class="form-control" placeholder="Produsen" required>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-success w-100">Tambah</button>
+    </div>
+  </form>
+
+  <!-- Tabel Data Pakan -->
+  <table class="table table-bordered table-hover">
+    <thead class="table-primary">
+      <tr>
+        <th>ID</th>
+        <th>Nama Pakan</th>
+        <th>Produsen</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% data.forEach(row => { %>
+        <tr>
+          <td><%= row.id %></td>
+          <td><%= row.nama_pakan %></td>
+          <td><%= row.produsen %></td>
+          <td>
+            <form action="/master/pakan/delete/<%= row.id %>" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

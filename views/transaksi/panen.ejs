@@ -1,0 +1,50 @@
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">Transaksi Panen</h2>
+
+  <!-- Form Transaksi Panen -->
+  <form action="/transaksi/panen/add" method="POST" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <select name="tambak_id" class="form-control" required>
+        <option value="">Pilih Tambak</option>
+        <% tambak.forEach(t => { %>
+          <option value="<%= t.id %>"><%= t.nama_tambak %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <input type="number" name="berat" class="form-control" placeholder="Berat (kg)" required>
+    </div>
+    <div class="col-md-3">
+      <input type="number" name="harga" class="form-control" placeholder="Harga/kg" required>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-success w-100">Tambah Panen</button>
+    </div>
+  </form>
+
+  <!-- Tabel Data Panen -->
+  <table class="table table-bordered table-hover">
+    <thead class="table-primary">
+      <tr>
+        <th>ID</th>
+        <th>Tambak</th>
+        <th>Berat (kg)</th>
+        <th>Harga/kg</th>
+        <th>Total</th>
+        <th>Tanggal Panen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% data.forEach(row => { %>
+        <tr>
+          <td><%= row.id %></td>
+          <td><%= row.nama_tambak %></td>
+          <td><%= row.berat %> kg</td>
+          <td>Rp <%= row.harga.toLocaleString() %></td>
+          <td>Rp <%= (row.berat * row.harga).toLocaleString() %></td>
+          <td><%= row.tanggal.toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" }).replaceAll("/", " "); %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

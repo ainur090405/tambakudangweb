@@ -1,0 +1,151 @@
+<div class="container py-4">
+  <h2 class="mb-4 text-primary">Laporan Rekapitulasi</h2>
+
+  <!-- Filter Periode -->
+  <form action="/laporan/rekap" method="GET" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input type="date" name="start" value="<%= start || '' %>" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <input type="date" name="end" value="<%= end || '' %>" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+  </form>
+
+  <!-- Ringkasan Angka -->
+  <div class="row text-center mb-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title text-secondary">Total Pakan</h5>
+          <h3 class="fw-bold text-primary"><%= totalPakan || 0 %> kg</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title text-secondary">Total Benur</h5>
+          <h3 class="fw-bold text-success"><%= totalBenur || 0 %> ekor</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title text-secondary">Total Panen</h5>
+          <h3 class="fw-bold text-danger"><%= totalPanen || 0 %> kg</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabel Detail Rekap -->
+  <ul class="nav nav-tabs" id="rekapTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="pakan-tab" data-bs-toggle="tab" data-bs-target="#pakan" type="button" role="tab">Pakan</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="benur-tab" data-bs-toggle="tab" data-bs-target="#benur" type="button" role="tab">Benur</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="panen-tab" data-bs-toggle="tab" data-bs-target="#panen" type="button" role="tab">Panen</button>
+    </li>
+  </ul>
+
+  <div class="tab-content pt-3" id="rekapTabsContent">
+    <!-- Pakan -->
+    <div class="tab-pane fade show active" id="pakan" role="tabpanel">
+      <table class="table table-bordered table-hover">
+        <thead class="table-primary">
+          <tr>
+            <th>ID</th>
+            <th>Tambak</th>
+            <th>Pakan</th>
+            <th>Jumlah (kg)</th>
+            <th>Tanggal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (pakan.length > 0) { %>
+            <% pakan.forEach(row => { %>
+              <tr>
+                <td><%= row.id %></td>
+                <td><%= row.nama_tambak %></td>
+                <td><%= row.nama_pakan %></td>
+                <td><%= row.jumlah %> kg</td>
+                <td><%= row.tanggal %></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="5" class="text-center">Tidak ada data</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Benur -->
+    <div class="tab-pane fade" id="benur" role="tabpanel">
+      <table class="table table-bordered table-hover">
+        <thead class="table-success">
+          <tr>
+            <th>ID</th>
+            <th>Tambak</th>
+            <th>Benur</th>
+            <th>Jumlah (ekor)</th>
+            <th>Tanggal Tebar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (benur.length > 0) { %>
+            <% benur.forEach(row => { %>
+              <tr>
+                <td><%= row.id %></td>
+                <td><%= row.nama_tambak %></td>
+                <td><%= row.nama_benur %></td>
+                <td><%= row.jumlah %> ekor</td>
+                <td><%= row.tanggal %></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="5" class="text-center">Tidak ada data</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Panen -->
+    <div class="tab-pane fade" id="panen" role="tabpanel">
+      <table class="table table-bordered table-hover">
+        <thead class="table-danger">
+          <tr>
+            <th>ID</th>
+            <th>Tambak</th>
+            <th>Berat (kg)</th>
+            <th>Harga/kg</th>
+            <th>Total</th>
+            <th>Tanggal Panen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (panen.length > 0) { %>
+            <% panen.forEach(row => { %>
+              <tr>
+                <td><%= row.id %></td>
+                <td><%= row.nama_tambak %></td>
+                <td><%= row.berat %> kg</td>
+                <td>Rp <%= row.harga.toLocaleString() %></td>
+                <td>Rp <%= (row.berat * row.harga).toLocaleString() %></td>
+                <td><%= row.tanggal %></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="6" class="text-center">Tidak ada data</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
